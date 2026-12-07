@@ -1,0 +1,346 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const docTypes = [
+  {
+    category: "Personal Document Attestation",
+    icon: "👤",
+    docs: [
+      { name: "Marriage Certificate Attestation", href: "/marriage-certificate-attestation-in-the-uae/" },
+      { name: "Birth Certificate Attestation", href: "/birth-certificate-attestation-in-uae/" },
+      { name: "Divorce Certificate Attestation", href: "/divorce-certificate-attestation/" },
+      { name: "Death Certificate Attestation", href: "/death-certificate-attestation/" },
+      { name: "Police Clearance Certificate Attestation", href: "/police-clearance-certificate/" },
+      { name: "Salary Certificate Attestation" },
+      { name: "Affidavit Certificate Attestation", href: "/affidavit-in-uae/" },
+      { name: "Experience Certificate Attestation", href: "/experience-certificate-attestation/" },
+      { name: "Medical Certificate Attestation", href: "/medical-certificate-attestation/" },
+    ],
+  },
+  {
+    category: "Educational Document Attestation",
+    icon: "🎓",
+    docs: [
+      { name: "Degree Certificate Attestation", href: "/degree-certificate-attestation/" },
+      { name: "Diploma Certificate Attestation", href: "/diploma-certificate-attestation/" },
+      { name: "Engineering Certificate Attestation" },
+      { name: "Phd Certificate Attestation" },
+      { name: "Nursing Certificate Attestation" },
+      { name: "Transfer Certificate Attestation", href: "/transfer-certificate-attestation/" },
+    ],
+  },
+  {
+    category: "Commercial Document Attestation",
+    icon: "⚖️",
+    docs: [
+      { name: "Power of Attorney Attestation", href: "/power-of-attorney-notarization/" },
+      { name: "MOA Attestation", href: "/memorandum-of-association/" },
+      { name: "AOA Attestation" },
+      { name: "Commercial Invoice Attestation" },
+      { name: "Board Resolution" },
+      { name: "Certificate of Incorporation Attestation", href: "/certificate-of-incorporation-uae/" },
+      { name: "Trade License Attestation" },
+      { name: "Company Registration Certificate Attestation" },
+    ],
+  },
+];
+
+const processRoutes = [
+  {
+    step: "01",
+    title: "UAE Documents For Use in France",
+    steps: [
+      {
+        title: "MOFA Attestation",
+        desc: 'The UAE Ministry of Foreign Affairs (MOFA) must attest your documents first, because France doesn’t accept a UAE document without the MOFA stamp. Private papers, such as an affidavit or a power of attorney, must be notarised before <a class="inline-link" href="/mofa-attestation-in-uae/">MOFA attestation</a>. We check that your document is original and assist you with its submission to MOFA.',
+      },
+      {
+        title: "Certified French Translation",
+        desc: 'French authorities require official documents in French. We arrange <a class="inline-link" href="/legal-translation-in-uae/">certified legal translation</a> before your file goes to the French mission. If the French authority asks for a sworn translator (traducteur assermente), we advise you in advance.',
+      },
+      {
+        title: "French Legalisation",
+        desc: "The French Embassy in Abu Dhabi or the Consulate General of France in Dubai legalises the document. A consular appointment is required, and it is separate from a visa appointment. You will need the MOFA- attested original document, the certified French translation and your valid identification. We prepare your file and assist you throughout the process.",
+      },
+    ],
+  },
+  {
+    step: "02",
+    title: "French Documents For Use in the UAE",
+    steps: [
+      {
+        title: "Document preparation in France",
+        desc: "Before any stamp is added, the document must be in the form the authorities expect. We check your document and tell you what needs to be corrected. The requirements can vary but these are the most common.",
+        points: [
+          "Birth, marriage and death certificates are usually accepted only as a recent full extract. It should be issued within the last 3 months.",
+          "Diplomas are submitted as a certified true copy, not as the original. A mairie (townhall) or a notaire (notary) can certify the copy.",
+          "A Kbis extract (the French company registration document) is usually accepted only if it was issued within the last 3 months. Private company papers and power of attorney are usually notarised by a notarie or certified by the French Chamber of Commerce and Industry (CCI) first.",
+        ],
+      },
+      {
+        title: "French Legalisation",
+        desc: "The Notaires de France legalise the document. Before 1st September 2025, it was done by the Ministry For Europe and Foreign Affairs (MEAE).",
+      },
+      {
+        title: "UAE Embassy attestation in Paris",
+        desc: "The Embassy of the UAE in Paris attests the legalised document. The attestation fee is paid online through the UAE Ministry of Foreign Affairs portal, and the payment receipt is submitted with the document.",
+      },
+      {
+        title: "MOFA attestation and Arabic translation in the UAE",
+        desc: "When the document arrives in the UAE, we assist you with the final MOFA attestation. If the receiving office asks for an Arabic translation, we arrange it through a translator licensed by the UAE Ministry of Justice.",
+      },
+    ],
+  },
+];
+
+const whyChoose = [
+  { title: "Established in 2000", desc: "We have a long record in UAE document attestation." },
+  { title: "200+ Attestation Staff", desc: "A large specialist team manages each stage of your file." },
+  { title: "200+ Attestation Staff", desc: "Our network supports documents issued across borders." },
+  { title: "Services in 100+", desc: "We handle documents from 100+ countries." },
+  { title: "Pick up and Delivery", desc: "You can follow the progress of your file at every stage. Our team collects the documents and delivers them back to you across the UAE once the process is complete." },
+];
+
+const faqs = [
+  { q: "How long does France document attestation take, and what does it cost?", a: "It usually takes 8 to 15 days. The time depends on the type of document, the number of steps and office schedules. The cost depends on the type of documents and number of steps. Contact us for a quote" },
+  { q: "What does a UAE document need before MOFA attestation?", a: "This depends on the document. Education documents usually go to the UAE Ministry of Education first. Personal documents are notarised first. We confirm the right step for your document." },
+  { q: "Can the French Embassy or Consulate in the UAE legalise my French document?", a: "No. French documents are legalised in France. The UAE Embassy in Paris then attests them." },
+  { q: "Do I need attestation for my France visa application?", a: "Not always. It depends on the visa type and the French office. Check the document list you received. Share it with us, and we will tell you which papers need attestation." },
+  { q: "Do my degree and mark sheet need separate attestation?", a: "Yes. Each document is attested on its own. A degree and its mark sheet count as two documents." },
+  { q: "Can I attest a digital document with a QR code?", a: "MOFA can attest some digital documents with a valid QR code or verification link. The receiving office may still ask for a printed original. Send us the document and we will check." },
+  { q: "Can a photocopy be attested?", a: "In most cases, no. Offices ask for the original certified copy." },
+];
+
+const whatsapp = "https://api.whatsapp.com/send/?phone=971525245208";
+---
+
+<BaseLayout
+  title="France Embassy Attestation in UAE | Index Office Services"
+  description="France Embassy Attestation in UAE with 25+ years of experience. Get a free quote today, contact now!"
+>
+
+<style>
+  .sec-inner { position: relative; z-index: 1; }
+  .route-card { background: #fff; border: 1px solid #eef0f6; border-radius: 16px; padding: 24px; transition: all 0.25s; }
+  .route-card:hover { border-color: #B2F5EA; box-shadow: 0 10px 24px rgba(56,178,172,0.08); }
+  .doc-card { background: #fff; border: 1px solid #eef0f6; border-radius: 16px; padding: 24px; transition: all 0.25s; }
+  .doc-card:hover { border-color: #B2F5EA; box-shadow: 0 10px 24px rgba(56,178,172,0.08); }
+  .doc-item { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; color: #4B5563; line-height: 1.5; padding: 8px 12px; background: #F8FAFF; border: 1px solid #eef0f6; border-radius: 8px; text-decoration: none; transition: all 0.2s; }
+  a.doc-item:hover { border-color: #38B2AC; background: #F0FFFE; color: #2C7A7B; }
+  .benefit-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 22px; }
+  .faq-item { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; }
+  .faq-q { width: 100%; background: #fff; border: none; text-align: left; padding: 18px 20px; font-size: 0.9rem; font-weight: 600; color: #1A202C; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; }
+  .faq-a.open { max-height: 300px; padding: 0 20px 16px; }
+  .faq-icon { font-size: 1.1rem; transition: transform 0.3s; flex-shrink: 0; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+  /* set:html content isn't scoped by Astro, so this must be :global */
+  :global(.inline-link) { color: #2C7A7B; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  :global(.inline-link:hover) { color: #38B2AC; }
+
+  .split-grid { display: grid !important; }
+  .three-col { display: grid !important; }
+  .two-col { display: grid !important; }
+
+  @media(max-width:768px){
+    .hero-title { font-size: 2rem !important; }
+    .split-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+    .three-col { grid-template-columns: 1fr !important; }
+    .two-col { grid-template-columns: 1fr !important; }
+    .hero-btns { flex-direction: column !important; align-items: stretch !important; }
+    .hero-btns a { text-align: center; justify-content: center; }
+  }
+</style>
+
+<!-- ════════════ HERO ════════════ -->
+<section style="position:relative;overflow:hidden;min-height:500px;display:flex;align-items:center;">
+  <img src="/images/img-16.webp" alt="France Embassy Attestation in the UAE" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;" loading="eager" fetchpriority="high" width="1200" height="600" />
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,32,44,0.92) 0%,rgba(45,55,72,0.80) 100%);"></div>
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(56,178,172,0.18) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:880px;margin:0 auto;padding:96px 24px;text-align:center;width:100%;">
+    <h1 class="hero-title" style="font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:#fff;line-height:1.15;margin:0 0 20px;">France Embassy Attestation Services in UAE</h1>
+    <p style="color:#B2F5EA;font-size:1rem;line-height:1.8;margin:0 auto 32px;max-width:660px;">
+      France Embassy Attestation is the official verification of a document so that the authorities in France or UAE accept it as genuine. Index Office Services is a trusted UAE attestation service company with more than 25 years of experience. We are here to help you professionally with every attestation procedure.
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" class="hero-btns">
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;background:#38B2AC;color:#fff;font-weight:700;font-size:0.9rem;padding:13px 28px;border-radius:9999px;text-decoration:none;box-shadow:0 4px 20px rgba(56,178,172,0.4);">Start Your Attestation &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════ DOCUMENT TYPES ════ -->
+<section style="background:#F0FFFE;padding:76px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(45,55,72,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(45,55,72,0.02) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:1280px;margin:0 auto;">
+    <h2 style="font-size:2rem;font-weight:900;color:#1A202C;margin:0 0 44px;text-align:center;">Our France Attestation Services</h2>
+
+    <div class="three-col" style="grid-template-columns:repeat(3,1fr);gap:22px;align-items:start;">
+      {docTypes.map(cat => (
+        <div class="doc-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:#2D3748;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">{cat.icon}</div>
+            <h3 style="font-size:0.95rem;font-weight:800;color:#1A202C;margin:0;">{cat.category}</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            {cat.docs.map(d => (
+              d.href ? (
+                <a href={d.href} class="doc-item">
+                  <span style="color:#38B2AC;font-weight:bold;flex-shrink:0;">→</span>{d.name}
+                </a>
+              ) : (
+                <div class="doc-item">
+                  <span style="color:#38B2AC;font-weight:bold;flex-shrink:0;">→</span>{d.name}
+                </div>
+              )
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROCESS ════ -->
+<section style="background:#fff;padding:76px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 48px,rgba(56,178,172,0.04) 48px,rgba(56,178,172,0.04) 49px);pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:44px;">
+      <h2 style="font-size:2rem;font-weight:900;color:#1A202C;margin:0 0 14px;">How do we assist with your France Attestation?</h2>
+      <p style="color:#4B5563;font-size:1rem;line-height:1.75;margin:0;">The steps depend on where the document is issued and where it will be used.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;" class="two-col">
+      {processRoutes.map(route => (
+        <div class="route-card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:#2D3748;color:#38B2AC;font-weight:900;font-size:1rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;">{route.step}</div>
+            <h3 style="font-size:0.95rem;font-weight:800;color:#1A202C;margin:0;">{route.title}</h3>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            {route.steps.map((s, idx) => (
+              <div style="display:flex;align-items:flex-start;gap:10px;">
+                <span style="background:#F0FFFE;border:1px solid #B2F5EA;color:#2D3748;font-weight:800;font-size:0.72rem;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;">{idx + 1}</span>
+                <div>
+                  <p style="font-size:0.9rem;font-weight:700;color:#1A202C;margin:0 0 4px;">{s.title}</p>
+                  <p style="font-size:0.86rem;color:#4B5563;line-height:1.6;margin:0;" set:html={s.desc} />
+                  {s.points && (
+                    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                      {s.points.map(p => (
+                        <div style="display:flex;align-items:flex-start;gap:10px;background:#F0FFFE;border:1px solid #B2F5EA;border-radius:8px;padding:8px 12px;">
+                          <span style="color:#38B2AC;font-weight:bold;flex-shrink:0;">→</span>
+                          <p style="font-size:0.84rem;color:#4B5563;line-height:1.55;margin:0;">{p}</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════ WHY CHOOSE ════ -->
+<section style="background:#1A202C;padding:76px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(56,178,172,0.18) 1.5px,transparent 1.5px);background-size:28px 28px;pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;margin-bottom:52px;" class="split-grid">
+      <div style="border-radius:20px;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,0.3);">
+        <img src="/images/france-flag.webp" alt="France embassy attestation UAE" style="width:100%;height:340px;object-fit:cover;display:block;" loading="lazy" width="800" height="450" />
+      </div>
+      <div>
+        <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);font-weight:900;color:#fff;line-height:1.2;margin:0 0 16px;">Why Choose Index Office Services?</h2>
+        <p style="color:#B2F5EA;font-size:1.05rem;line-height:1.8;">
+          <a href="/" style="color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:#38B2AC;text-underline-offset:3px;">Index office services</a> is an independent assistance company. We are not part of the French Embassy, the Consulate General of France or any government office.
+        </p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;" class="three-col">
+      {whyChoose.map(b => (
+        <div class="benefit-card">
+          <h3 style="font-size:0.92rem;font-weight:800;color:#fff;margin:0 0 8px;border-bottom:1px solid rgba(56,178,172,0.3);padding-bottom:8px;">{b.title}</h3>
+          <p style="font-size:0.9rem;color:#CBD5E0;line-height:1.65;margin:0;">{b.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════ FAQ ════ -->
+<section style="background:#fff;padding:76px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 48px,rgba(56,178,172,0.04) 48px,rgba(56,178,172,0.04) 49px);pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:820px;margin:0 auto;">
+    <h2 style="font-size:2.2rem;font-weight:900;color:#1A202C;margin:0 0 44px;text-align:center;">Frequently Asked Questions</h2>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {faqs.map((f, i) => (
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>{i + 1}. {f.q}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <p style="color:#4B5563;font-size:0.875rem;line-height:1.75;margin:0;">{f.a}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="get-in-touch" style="background:#2D3748;padding:76px 24px;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0;"></div>
+  <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(56,178,172,0.12) 0%,transparent 70%);pointer-events:none;z-index:0;"></div>
+
+  <div class="sec-inner" style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:52px;align-items:flex-start;">
+
+    <div style="flex:1;min-width:280px;">
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;color:#fff;line-height:1.25;margin:0 0 18px;">Contact Index Office Services</h2>
+      <p style="color:#B2F5EA;font-size:1.05rem;line-height:1.8;margin-bottom:16px;">
+        Our offices in Dubai and Abu Dhabi are ready to assist you.
+      </p>
+      <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:28px;">
+        <p style="color:#94A3B8;font-size:0.95rem;line-height:1.7;margin:0;"><span style="color:#fff;font-weight:800;">Dubai Office</span> - BurJuman Metro Station, Business Tower, S2 Floor (2nd Floor), Office NO. 001, Exit 3, Burjuman, Dubai</p>
+        <p style="color:#94A3B8;font-size:0.95rem;line-height:1.7;margin:0;"><span style="color:#fff;font-weight:800;">Abu Dhabi Office</span> - Electra Street, near Ritaj Restaurant, Al Danah, Zone 1, Abu Dhabi</p>
+      </div>
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;font-weight:900;font-size:0.95rem;padding:14px 28px;border-radius:9999px;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.35);">
+        Whatsapp Us For an Instant Quote
+      </a>
+    </div>
+
+    <div style="flex:1;min-width:280px;background:#fff;border-radius:22px;padding:36px;box-shadow:0 20px 60px rgba(0,0,0,0.2);">
+      <ContactForm />
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function(){
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q')?.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(x => {
+        x.classList.remove('open');
+        x.querySelector('.faq-a').classList.remove('open');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        item.querySelector('.faq-a').classList.add('open');
+      }
+    });
+  });
+})();
+</script>
+
+</BaseLayout>

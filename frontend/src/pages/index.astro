@@ -272,39 +272,33 @@ const embassyServices = [
 ];
 
 const countries = [
-  { name: "India", href: "/certificate-attestation-in-india/" },
-  { name: "Pakistan" },
-  { name: "Philippines", href: "/certificate-attestation-in-philippines/" },
-  { name: "Bangladesh" },
-  { name: "China", href: "/china-attestation-services/" },
-  { name: "Malaysia", href: "/malaysia-certificate-attestation/" },
-  { name: "Singapore", href: "/singapore-certificate-attestation/" },
-  { name: "United Kingdom", href: "/certificate-attestation-in-uk/" },
-  { name: "Germany", href: "/germany-certificate-attestation/" },
-  { name: "Austria", href: "/austria-certificate-attestation/" },
-  { name: "France", href: "/france-certificate-attestation/" },
-  { name: "Spain", href: "/spain-certificate-attestation/" },
-  { name: "Switzerland", href: "/switzerland-certificate-attestation/" },
-  { name: "Italy", href: "/italy-certificate-attestation/" },
-  { name: "Poland", href: "/poland-certificate-attestation/" },
-  { name: "Nigeria", href: "/nigerian-certificate-attestation/" },
-  { name: "Lebanon", href: "/lebanon-certificate-attestation/" },
-  { name: "Netherlands", href: "/netherlands-certificate-attestation/" },
-  {
-    name: "United States of America",
-    href: "/usa-certificate-attestation-in-the-uae/",
-  },
-  { name: "Canada", href: "/canada-certificate-attestation/" },
-  { name: "Australia", href: "/australia-certificate-attestation/" },
-  { name: "Saudi Arabia", href: "/saudi-certificate-attestation/" },
-  { name: "Qatar", href: "/qatar-certificate-attestation/" },
-  { name: "Kuwait", href: "/kuwait-certificate-attestation/" },
-  { name: "Oman", href: "/oman-certificate-attestation/" },
-  { name: "Bahrain", href: "/bahrain-certificate-attestation/" },
-  {
-    name: "United Arab Emirates",
-    href: "/certificate-attestation-in-the-uae/",
-  },
+  { name: "India", code: "in", href: "/certificate-attestation-in-india/" },
+  { name: "Pakistan", code: "pk" },
+  { name: "Philippines", code: "ph", href: "/certificate-attestation-in-philippines/" },
+  { name: "Bangladesh", code: "bd" },
+  { name: "China", code: "cn", href: "/china-attestation-services/" },
+  { name: "Malaysia", code: "my", href: "/malaysia-certificate-attestation/" },
+  { name: "Singapore", code: "sg", href: "/singapore-certificate-attestation/" },
+  { name: "United Kingdom", code: "gb", href: "/certificate-attestation-in-uk/" },
+  { name: "Germany", code: "de", href: "/germany-certificate-attestation/" },
+  { name: "Austria", code: "at", href: "/austria-certificate-attestation/" },
+  { name: "France", code: "fr", href: "/france-certificate-attestation/" },
+  { name: "Spain", code: "es", href: "/spain-certificate-attestation/" },
+  { name: "Switzerland", code: "ch", href: "/switzerland-certificate-attestation/" },
+  { name: "Italy", code: "it", href: "/italy-certificate-attestation/" },
+  { name: "Poland", code: "pl", href: "/poland-certificate-attestation/" },
+  { name: "Nigeria", code: "ng", href: "/nigerian-certificate-attestation/" },
+  { name: "Lebanon", code: "lb", href: "/lebanon-certificate-attestation/" },
+  { name: "Netherlands", code: "nl", href: "/netherlands-certificate-attestation/" },
+  { name: "United States of America", code: "us", href: "/usa-certificate-attestation-in-the-uae/" },
+  { name: "Canada", code: "ca", href: "/canada-certificate-attestation/" },
+  { name: "Australia", code: "au", href: "/australia-certificate-attestation/" },
+  { name: "Saudi Arabia", code: "sa", href: "/saudi-certificate-attestation/" },
+  { name: "Qatar", code: "qa", href: "/qatar-certificate-attestation/" },
+  { name: "Kuwait", code: "kw", href: "/kuwait-certificate-attestation/" },
+  { name: "Oman", code: "om", href: "/oman-certificate-attestation/" },
+  { name: "Bahrain", code: "bh", href: "/bahrain-certificate-attestation/" },
+  { name: "United Arab Emirates", code: "ae", href: "/certificate-attestation-in-the-uae/" },
 ];
 
 const whyUs = [
@@ -690,17 +684,33 @@ const stats = [
       }
     }
 
-    /* ── Country grid ── */
-    .country-chip {
-      background: #f0fffe;
-      border: 1px solid #b2f5ea;
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 0.98rem;
-      color: #1a202c;
-      font-weight: 500;
-      text-align: center;
-    }
+.country-chip {
+  display: flex;
+  flex-direction: row-reverse;      /* flag goes to the right */
+  justify-content: space-between;   /* name left, flag right */
+  align-items: center;
+  gap: 12px;
+  background: #f0fffe;
+  border: 1px solid #b2f5ea;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  color: #1a202c;
+  font-weight: 500;
+  text-align: left;
+}
+.country-chip span {
+  min-width: 0;                     /* lets long names wrap instead of pushing the flag */
+}
+.country-flag {
+  width: 26px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
 
     /* ── FAQ ── */
     .faq-item {
@@ -879,7 +889,7 @@ const stats = [
     a.country-chip-link {
       text-decoration: none;
       color: inherit;
-      display: block;
+      display: flex;
       transition: all 0.2s;
     }
     a.country-chip-link:hover {
@@ -1618,21 +1628,41 @@ const stats = [
           >
             Countries We Cover
           </p>
-          <div
-            style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;"
-          >
-            {
-              countries.map((c) =>
-                c.href ? (
-                  <a href={c.href} class="country-chip country-chip-link">
-                    {c.name}
-                  </a>
-                ) : (
-                  <div class="country-chip">{c.name}</div>
-                ),
-              )
-            }
-          </div>
+<div
+  style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;"
+>
+  {
+    countries.map((c) =>
+      c.href ? (
+        <a href={c.href} class="country-chip country-chip-link">
+          <img
+            class="country-flag"
+            src={`https://flagcdn.com/w40/${c.code}.png`}
+            srcset={`https://flagcdn.com/w80/${c.code}.png 2x`}
+            width="22"
+            height="16"
+            alt=""
+            loading="lazy"
+          />
+          <span>{c.name}</span>
+        </a>
+      ) : (
+        <div class="country-chip">
+          <img
+            class="country-flag"
+            src={`https://flagcdn.com/w40/${c.code}.png`}
+            srcset={`https://flagcdn.com/w80/${c.code}.png 2x`}
+            width="22"
+            height="16"
+            alt=""
+            loading="lazy"
+          />
+          <span>{c.name}</span>
+        </div>
+      ),
+    )
+  }
+</div>
         </div>
       </div>
     </div>
